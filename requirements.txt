@@ -1,0 +1,13 @@
+# Runtime dependencies for the AeroClassify web application (backend/).
+#
+# Install PyTorch first, choosing the build for your hardware:
+#   GPU (CUDA 13.0): pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+#   CPU only:        pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+torchvision>=0.17
+
+numpy>=1.24
+Pillow>=10.0
+flask>=3.0,<4
+flask-cors>=4.0     # only used when AEROCLASSIFY_CORS_ORIGINS is set
+waitress>=3.0       # production WSGI server (python -m backend.serve)

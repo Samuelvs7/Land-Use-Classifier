@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model checkpoints (large; distribute separately)
+*.pt
+*.pth
+checkpoints/*
+!checkpoints/README.md
+
+# Dataset (download separately)
+UCMerced_LandUse/
+
+# Node / frontend build
+frontend/node_modules/
+frontend/dist/
+frontend/.cache/
+frontend/.vite/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tool settings
+.claude/settings.local.json
+.claude/launch.json
+
+# Environment
+.env
+*.env
+
+# Temp
+*.tmp
+*.log

@@ -1,0 +1,5 @@
+Model,Test Accuracy,Precision (macro),Recall (macro),F1 (macro),Total Params,Trainable Params,Inference (ms),Checkpoint (MB)
+resnet50,98.10%,0.9831,0.9810,0.9807,"23,551,061","23,551,061",8.94,90.1
+efficientnet_b0,96.51%,0.9677,0.9651,0.9651,"4,034,449","4,034,449",13.47,15.7
+vit_b_16,99.37%,0.9940,0.9937,0.9936,"85,814,805","85,814,805",12.69,327.4
+DIP Random Forest,[Fill manually],-,-,-,-,-,-,-

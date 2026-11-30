@@ -1,0 +1,15 @@
+.git
+.claude
+.venv
+venv
+**/__pycache__
+.pytest_cache
+checkpoints
+*.pt
+*.pth
+notebooks
+tests
+frontend/node_modules
+frontend/dist
+UCMerced_LandUse
+*.log
