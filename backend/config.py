@@ -38,6 +38,8 @@ class Config:
     # Subset of models to load, e.g. "resnet50,efficientnet_b0" on low-memory hosts.
     # Empty means all supported models.
     MODELS = _list('AEROCLASSIFY_MODELS')
+    # Force a device ("cpu" or "cuda"); empty means auto-detect.
+    DEVICE = os.environ.get('AEROCLASSIFY_DEVICE', '').strip() or None
 
     MAX_UPLOAD_MB = _int('AEROCLASSIFY_MAX_UPLOAD_MB', 10)
     MAX_CONTENT_LENGTH = MAX_UPLOAD_MB * 1024 * 1024

@@ -265,10 +265,6 @@ export default function Classify() {
             </div>
           </Card>
 
-        </div>
-
-        {/* ── Right: results ──────────────────────────────────────── */}
-        <div className="workspace-output" aria-live="polite">
           <Card className="panel">
             <h2 className="panel-title">2. Model</h2>
             {models.loading && !models.data ? (
@@ -310,8 +306,9 @@ export default function Classify() {
                 {selected && !selected.supports_gradcam && <span className="muted small"> (not for {selected.display_name})</span>}
               </span>
             </label>
+          </Card>
 
-            <div className="classify-actions">
+          <div className="classify-actions">
             {busy ? (
               <>
                 <div className="progress" aria-live="polite">
@@ -333,9 +330,11 @@ export default function Classify() {
                 {result ? 'Classify again' : 'Classify image'}
               </button>
             )}
-            </div>
-          </Card>
+          </div>
+        </div>
 
+        {/* ── Right: results ──────────────────────────────────────── */}
+        <div className="workspace-output" aria-live="polite">
           {phase === 'error' && error && <Notice tone="error" title="Classification failed">{error}</Notice>}
 
           {!result && phase !== 'error' && (

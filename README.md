@@ -13,6 +13,9 @@ ResNet-50, EfficientNet-B0 and ViT-B/16 models, and see *why* with Grad-CAM.
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Best test accuracy](https://img.shields.io/badge/Best%20test%20accuracy-99.37%25-3fd0a6)
 
+
+**Live demo:** https://huggingface.co/spaces/samuelvs7/aeroclassify
+
 </div>
 
 ---
@@ -337,6 +340,20 @@ cd frontend; npm run build
 ```
 
 ## Deployment
+
+### Hugging Face Space (live)
+
+The app runs at **https://huggingface.co/spaces/samuelvs7/aeroclassify** (direct: https://samuelvs7-aeroclassify.hf.space).
+It uses a free ZeroGPU Space: `deploy/huggingface/app.py` serves the same Flask API and React build through
+`gr.Server`, and the models run on CPU, so no GPU quota is used. To redeploy after changes:
+
+```powershell
+cd frontend; npm run build; cd ..
+python deploy/huggingface/stage.py E:eroclassify-space
+hf upload samuelvs7/aeroclassify E:eroclassify-space . --repo-type space
+```
+
+### Docker
 
 The repository includes a `Dockerfile` (multi-stage: builds the frontend, then a slim Python image with CPU PyTorch
 and Waitress). Checkpoints are mounted at runtime rather than baked into the image:

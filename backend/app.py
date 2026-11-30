@@ -88,7 +88,8 @@ def create_app(overrides=None, manager=None):
 
     if manager is None:
         log.info('Loading models from %s', app.config['CHECKPOINT_DIR'])
-        manager = ModelManager(app.config['CHECKPOINT_DIR'], app.config['MODELS'] or None)
+        manager = ModelManager(app.config['CHECKPOINT_DIR'], app.config['MODELS'] or None,
+                               device=app.config['DEVICE'])
     app.extensions['model_manager'] = manager
 
     register_api(app)
